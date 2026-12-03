@@ -109,7 +109,7 @@
   .band-rose{background:var(--hero-pink)}
   .band-lattice{
     background-color:var(--hero-pink);
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='40' viewBox='0 0 36 40'%3E%3Cpath d='M18 0L36 20L18 40L0 20Z' fill='none' stroke='%234e7350' stroke-width='1'/%3E%3C/svg%3E");
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='40' viewBox='0 0 36 40'%3E%3Cpath d='M18 0L36 20L18 40L0 20Z' fill='none' stroke='%234e7350' stroke-opacity='0.6' stroke-width='1'/%3E%3C/svg%3E");
     background-size:36px 40px; background-repeat:repeat; background-position:center top;
   }
 
@@ -325,6 +325,43 @@
 <footer>
   <div class="f-title">THE DUSKMERE CONFECTIONERY QUARTERLY</div>
 </footer>
+
+<script>
+(function () {
+  var sec = document.getElementById('recipe');
+  if (!sec) return;
+  var TILE_H = 40; /* diamond tile height: 36 x 40px */
+  var raf = null;
+  function fit() {
+    raf = null;
+    /* Reset to the stylesheet padding, then extend the bottom
+       padding so the section's total height lands exactly on a
+       whole number of tile rows — the last diamond row is never
+       cut in half at the section's bottom edge. */
+    sec.style.paddingBottom = '';
+    var h = sec.offsetHeight;
+    var rem = h % TILE_H;
+    if (rem !== 0) {
+      var pb = parseFloat(window.getComputedStyle(sec).paddingBottom) || 0;
+      sec.style.paddingBottom = (pb + (TILE_H - rem)) + 'px';
+    }
+  }
+  function schedule() {
+    if (raf !== null) return;
+    raf = window.requestAnimationFrame(fit);
+  }
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', schedule);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(schedule);
+  }
+  var imgs = sec.querySelectorAll('img');
+  for (var i = 0; i < imgs.length; i++) {
+    if (!imgs[i].complete) imgs[i].addEventListener('load', schedule);
+  }
+  fit();
+})();
+</script>
 
 </body>
 </html>
