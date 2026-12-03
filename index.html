@@ -183,22 +183,48 @@
   }
   .recipe-steps p{margin:0; font-size:15.5px; line-height:1.9; font-weight:300; color:#7d6128}
 
-  /* ---------- Tasting notes ---------- */
-  .tasting-head{text-align:center; max-width:700px; margin:0 auto}
-  .tasting-head .kicker{font-family:"Jost",sans-serif; font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--hero-green-soft)}
-  .tasting-head h2{margin:8px 0 2px; font-size:clamp(24px,4.6vw,34px); font-weight:900; letter-spacing:.06em; line-height:1.35; color:var(--ink)}
-  .tasting-head .en{font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--teal)}
-  .tasting-head h2.en{font-family:"Jost",sans-serif; font-style:normal; font-size:clamp(15px,3vw,18px); font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--hero-green-soft)}
-  .tasting-card{max-width:700px; margin:26px auto 0; background:var(--card); padding:28px 30px 30px}
-  .tasting-card .record-label{font-family:"Jost",sans-serif; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#947738; margin:0 0 6px}
-  .tasting-list{list-style:none; margin:0; padding:0}
+  /* ---------- Tasting notes — ledger page ---------- */
+  .ledger-sheet{
+    position:relative; max-width:700px; margin:6px auto 0;
+    background-color:#fdf7df;
+    background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 35px, rgba(74,110,104,.20) 35px, rgba(74,110,104,.20) 36px);
+    background-position:0 10px;
+    border:1px solid #e3d5ae;
+    box-shadow:0 1px 0 #e3d5ae, 0 10px 24px rgba(60,45,15,.08), inset 0 0 40px rgba(217,164,65,.06);
+    padding:28px 30px 30px 76px;
+  }
+  .ledger-sheet::before{
+    content:""; position:absolute; top:0; bottom:0; left:52px; width:4px;
+    border-left:1.5px solid rgba(196,82,62,.62);
+    border-right:1px solid rgba(196,82,62,.28);
+    pointer-events:none;
+  }
+  .ledger-sheet::after{
+    content:""; position:absolute; left:14px; top:50%; width:10px; height:10px; border-radius:50%;
+    background:var(--hero-pink); border:1px solid #e3d5ae;
+    box-shadow:0 -118px 0 -1px var(--hero-pink), 0 -118px 0 0 #e3d5ae, 0 118px 0 -1px var(--hero-pink), 0 118px 0 0 #e3d5ae;
+    transform:translateY(-50%);
+    pointer-events:none;
+  }
+  .tasting-head{text-align:left; margin:0}
+  .tasting-head h2.en{
+    font-family:"Jost",sans-serif; font-style:normal;
+    font-size:clamp(16px,3.2vw,20px); font-weight:600; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--teal-deep); line-height:1.5; margin:0;
+  }
+  .ledger-sheet .record-label{
+    font-family:"Jost",sans-serif; font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+    color:#8a6d2f; margin:8px 0 0; padding-bottom:14px;
+    border-bottom:3px double rgba(196,82,62,.45);
+  }
+  .tasting-list{list-style:none; margin:2px 0 0; padding:0}
   .tasting-list li{
-    display:flex; gap:14px; align-items:baseline; padding:13px 0;
-    border-bottom:1px solid rgba(34,49,46,.09);
+    display:flex; gap:12px; align-items:baseline; padding:11px 0 10px;
+    border-bottom:1px solid rgba(74,110,104,.16);
   }
   .tasting-list li:last-child{border-bottom:none; padding-bottom:2px}
-  .tasting-list .dash{color:var(--accent); font-weight:700; flex:none; line-height:1}
-  .tasting-list p{margin:0; font-size:16px; line-height:1.95; font-weight:300; color:var(--ink)}
+  .tasting-list .dash{color:#c4523e; font-weight:700; flex:none; line-height:1}
+  .tasting-list p{margin:0; font-size:16px; line-height:1.9; font-weight:400; color:#2f2a1e}
 
   /* ---------- Short version / caption ---------- */
   .caption-card{
@@ -221,7 +247,10 @@
     .tier-entry.t2{width:96%; transform:translateX(-8px)}
     .recipe-card{padding:6px 20px}
     .recipe-steps li{gap:12px; padding:14px 0}
-    .tasting-card{padding:22px 20px 24px}
+    .ledger-sheet{padding:22px 18px 24px 58px}
+    .ledger-sheet::before{left:36px}
+    .ledger-sheet::after{left:9px; width:8px; height:8px}
+    .tasting-head h2.en{letter-spacing:.12em}
     .tier-entry{padding:18px 18px 16px}
     .tier-entry h3 .en{white-space:normal}
     .prose p:first-of-type::first-letter{font-size:2.2em}
@@ -319,13 +348,13 @@
 
 </section>
 
-<!-- ================= TASTING NOTES ================= -->
+<!-- ================= TASTING NOTES — LEDGER ================= -->
 <section class="band" id="tasting" style="margin-top:0">
-  <div class="tasting-head">
-    <h2 class="en">Notes from the Manor&rsquo;s Tasting Record</h2>
-  </div>
-  <div class="tasting-card">
-    <p class="record-label">館の試食記録より</p>
+  <div class="ledger-sheet">
+    <div class="tasting-head">
+      <h2 class="en">Notes from the Manor&rsquo;s Tasting Record</h2>
+      <p class="record-label">館の試食記録より</p>
+    </div>
     <ul class="tasting-list">
       <li><span class="dash" aria-hidden="true">—</span><p>傾いているのに、口に入れると真っ直ぐな味がする</p></li>
       <li><span class="dash" aria-hidden="true">—</span><p>段がほろりと崩れて、ブラックカラントの酸味が立つ</p></li>
