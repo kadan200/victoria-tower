@@ -107,10 +107,18 @@
   section.band{margin-top:0; padding:32px 20px}
   .wrap{max-width:1080px; margin:0 auto}
   .band-rose{background:var(--hero-pink)}
+  /* Recipe section: the section itself stays plain pink so its 32px
+     top/bottom padding reads as unpatterned margin; the diamond
+     lattice lives only on the inner band (.band-lattice), which
+     carries its own 32px of patterned padding around the content.
+     Plain visible gap at each boundary is therefore 32 + 32 = 64px,
+     the same as every other section boundary. */
+  #recipe{padding:32px 0}
   .band-lattice{
     background-color:var(--hero-pink);
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='40' viewBox='0 0 36 40'%3E%3Cpath d='M18 0L36 20L18 40L0 20Z' fill='none' stroke='%234e7350' stroke-opacity='0.6' stroke-width='1'/%3E%3C/svg%3E");
     background-size:36px 40px; background-repeat:repeat; background-position:center top;
+    padding:32px 20px;
   }
 
 
@@ -285,7 +293,8 @@
 </section>
 
 <!-- ================= RECIPE ================= -->
-<section class="band band-lattice" id="recipe">
+<section class="band" id="recipe">
+ <div class="band-lattice" id="recipe-band">
   <div class="recipe-head">
     <h2 class="en">How the Tower Is Made</h2>
   </div>
@@ -304,6 +313,7 @@
       </ol>
     </div>
   </div>
+ </div>
 </section>
 
 <!-- ================= CHAPTER 4 ================= -->
@@ -328,22 +338,24 @@
 
 <script>
 (function () {
-  var sec = document.getElementById('recipe');
-  if (!sec) return;
+  var band = document.getElementById('recipe-band');
+  if (!band) return;
   var TILE_H = 40; /* diamond tile height: 36 x 40px */
   var raf = null;
   function fit() {
     raf = null;
-    /* Reset to the stylesheet padding, then extend the bottom
-       padding so the section's total height lands exactly on a
-       whole number of tile rows — the last diamond row is never
-       cut in half at the section's bottom edge. */
-    sec.style.paddingBottom = '';
-    var h = sec.offsetHeight;
+    /* Reset to the stylesheet padding, then extend the band's bottom
+       padding so the patterned band's total height lands exactly on
+       a whole number of tile rows — the last diamond row is never
+       cut in half at the band's bottom edge. The plain pink margins
+       above and below the band belong to the section and are not
+       touched, so they stay at the shared 64px boundary spacing. */
+    band.style.paddingBottom = '';
+    var h = band.offsetHeight;
     var rem = h % TILE_H;
     if (rem !== 0) {
-      var pb = parseFloat(window.getComputedStyle(sec).paddingBottom) || 0;
-      sec.style.paddingBottom = (pb + (TILE_H - rem)) + 'px';
+      var pb = parseFloat(window.getComputedStyle(band).paddingBottom) || 0;
+      band.style.paddingBottom = (pb + (TILE_H - rem)) + 'px';
     }
   }
   function schedule() {
@@ -355,7 +367,7 @@
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(schedule);
   }
-  var imgs = sec.querySelectorAll('img');
+  var imgs = band.querySelectorAll('img');
   for (var i = 0; i < imgs.length; i++) {
     if (!imgs[i].complete) imgs[i].addEventListener('load', schedule);
   }
