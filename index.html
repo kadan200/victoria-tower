@@ -107,7 +107,11 @@
   section.band{margin-top:12px; padding:8px 20px 64px}
   .wrap{max-width:1080px; margin:0 auto}
   .band-rose{background:var(--hero-pink)}
-  .band-sage{background:var(--sage)}
+  .band-lattice{
+    background-color:var(--hero-pink);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='40' viewBox='0 0 36 40'%3E%3Cpath d='M18 0L36 20L18 40L0 20Z' fill='none' stroke='%234e7350' stroke-width='1'/%3E%3C/svg%3E");
+    background-size:36px 40px; background-repeat:repeat; background-position:center top;
+  }
 
 
   /* ---------- Prose ---------- */
@@ -172,7 +176,7 @@
   .recipe-head h2{margin:8px 0 2px; font-size:clamp(24px,4.6vw,34px); font-weight:900; letter-spacing:.06em; line-height:1.35; color:var(--ink)}
   .recipe-head .en{font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--teal)}
   .recipe-head h2.en{font-family:"Jost",sans-serif; font-style:normal; font-size:clamp(15px,3vw,18px); font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--hero-green-soft)}
-  .band-sage .recipe-head h2.en{color:var(--cream)}
+  .band-lattice .recipe-head h2.en{color:var(--hero-green-soft)}
   .recipe-layout{max-width:980px; margin:26px auto 0; display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:28px; align-items:stretch}
   .recipe-photo{margin:0; overflow:hidden; border-radius:24px; line-height:0}
   .recipe-photo img{width:100%; height:100%; min-height:320px; object-fit:cover; object-position:50% 50%}
@@ -281,7 +285,7 @@
 </section>
 
 <!-- ================= RECIPE ================= -->
-<section class="band band-sage" id="recipe" style="margin-top:0">
+<section class="band band-lattice" id="recipe" style="margin-top:0">
   <div class="recipe-head">
     <h2 class="en">How the Tower Is Made</h2>
   </div>
