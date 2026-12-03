@@ -164,6 +164,40 @@
   .polaroid-rules b{font-weight:400; white-space:nowrap}
   .polaroid-rules span{color:var(--ink)}
 
+  /* ---------- Recipe ---------- */
+  .recipe-head{text-align:center; max-width:700px; margin:0 auto}
+  .recipe-head .kicker{font-family:"Jost",sans-serif; font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--hero-green-soft)}
+  .recipe-head h2{margin:8px 0 2px; font-size:clamp(24px,4.6vw,34px); font-weight:900; letter-spacing:.06em; line-height:1.35; color:var(--ink)}
+  .recipe-head .en{font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--teal)}
+  .recipe-card{max-width:700px; margin:26px auto 0; background:var(--tier-bg); border-radius:24px; padding:10px 28px}
+  .recipe-steps{list-style:none; margin:0; padding:0; counter-reset:step}
+  .recipe-steps li{
+    display:flex; gap:18px; align-items:baseline; padding:16px 0;
+    border-bottom:1px solid rgba(125,97,40,.18);
+  }
+  .recipe-steps li:last-child{border-bottom:none}
+  .recipe-steps .step-no{
+    font-family:"Cormorant Garamond",serif; font-size:26px; font-weight:700; color:var(--accent);
+    line-height:1; flex:none; min-width:30px; text-align:center;
+  }
+  .recipe-steps p{margin:0; font-size:15.5px; line-height:1.9; font-weight:300; color:#7d6128}
+
+  /* ---------- Tasting notes ---------- */
+  .tasting-head{text-align:center; max-width:700px; margin:0 auto}
+  .tasting-head .kicker{font-family:"Jost",sans-serif; font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--hero-green-soft)}
+  .tasting-head h2{margin:8px 0 2px; font-size:clamp(24px,4.6vw,34px); font-weight:900; letter-spacing:.06em; line-height:1.35; color:var(--ink)}
+  .tasting-head .en{font-family:"Cormorant Garamond",serif; font-style:italic; font-size:18px; color:var(--teal)}
+  .tasting-card{max-width:700px; margin:26px auto 0; background:var(--card); padding:28px 30px 30px}
+  .tasting-card .record-label{font-family:"Jost",sans-serif; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#947738; margin:0 0 6px}
+  .tasting-list{list-style:none; margin:0; padding:0}
+  .tasting-list li{
+    display:flex; gap:14px; align-items:baseline; padding:13px 0;
+    border-bottom:1px solid rgba(34,49,46,.09);
+  }
+  .tasting-list li:last-child{border-bottom:none; padding-bottom:2px}
+  .tasting-list .dash{color:var(--accent); font-weight:700; flex:none; line-height:1}
+  .tasting-list p{margin:0; font-size:16px; line-height:1.95; font-weight:300; color:var(--ink)}
+
   /* ---------- Short version / caption ---------- */
   .caption-card{
     max-width:700px; margin:30px auto 0; background:var(--card); padding:26px 28px; text-align:center;
@@ -183,6 +217,9 @@
     .tier-entry.t4{width:86%; transform:translateX(-14px)}
     .tier-entry.t3{width:91%; transform:translateX(6px)}
     .tier-entry.t2{width:96%; transform:translateX(-8px)}
+    .recipe-card{padding:6px 20px}
+    .recipe-steps li{gap:12px; padding:14px 0}
+    .tasting-card{padding:22px 20px 24px}
     .tier-entry{padding:18px 18px 16px}
     .tier-entry h3 .en{white-space:normal}
     .prose p:first-of-type::first-letter{font-size:2.2em}
@@ -247,6 +284,25 @@
   </div>
 </section>
 
+<!-- ================= RECIPE ================= -->
+<section class="band" id="recipe" style="margin-top:0">
+  <div class="recipe-head">
+    <div class="kicker">From the Manor Kitchen</div>
+    <h2>作り方</h2>
+    <div class="en">How the Tower Is Made</div>
+  </div>
+  <div class="recipe-card">
+    <ol class="recipe-steps">
+      <li><span class="step-no">1</span><p>ミニサイズのヴィクトリアスポンジを五枚焼く</p></li>
+      <li><span class="step-no">2</span><p>ブラックカラントのジャムとクリームを挟む</p></li>
+      <li><span class="step-no">3</span><p>コンポートに一段ずつ載せ、一段ごとに数ミリずらす</p></li>
+      <li><span class="step-no">4</span><p>溶けたクリームが隙間に流れ込むのを待つ。そのまま固まって漆喰になる</p></li>
+      <li><span class="step-no">5</span><p>てっぺんの段にだけアイシングを垂らし、チェリーと銀ドラジェで仕上げる</p></li>
+      <li><span class="step-no">6</span><p>一晩置く。翌朝、倒れていないことを確認して出す</p></li>
+    </ol>
+  </div>
+</section>
+
 <!-- ================= CHAPTER 4 ================= -->
 <section class="band" id="etiquette" style="margin-top:0">
   <div class="eat-layout">
@@ -261,6 +317,23 @@
     </figure>
   </div>
 
+</section>
+
+<!-- ================= TASTING NOTES ================= -->
+<section class="band" id="tasting" style="margin-top:0">
+  <div class="tasting-head">
+    <div class="kicker">Tasting Record</div>
+    <h2>食べた感想</h2>
+    <div class="en">Notes from the Manor&rsquo;s Tasting Record</div>
+  </div>
+  <div class="tasting-card">
+    <p class="record-label">館の試食記録より</p>
+    <ul class="tasting-list">
+      <li><span class="dash" aria-hidden="true">—</span><p>傾いているのに、口に入れると真っ直ぐな味がする</p></li>
+      <li><span class="dash" aria-hidden="true">—</span><p>段がほろりと崩れて、ブラックカラントの酸味が立つ</p></li>
+      <li><span class="dash" aria-hidden="true">—</span><p>てっぺんの段はローズヒップの香りがふわりと抜ける</p></li>
+    </ul>
+  </div>
 </section>
 
 <!-- ================= COLOPHON ================= -->
