@@ -220,6 +220,25 @@
   .caption-card .lat{font-size:11px; color:var(--accent); text-transform:uppercase}
   .caption-card p{margin:12px 0 0; font-size:16.5px; font-weight:700; line-height:2; color:var(--ink)}
 
+  /* ---------- Back to top ---------- */
+  .to-top{
+    position:fixed; right:20px; bottom:calc(20px + env(safe-area-inset-bottom, 0px)); z-index:50;
+    width:48px; height:48px; min-height:48px; padding:0;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--card); color:var(--accent);
+    border:1px solid rgba(34,49,46,.22); border-radius:50%;
+    box-shadow:0 4px 14px rgba(34,49,46,.14);
+    opacity:0; visibility:hidden; transform:translateY(8px);
+    transition:opacity .3s ease, transform .3s ease, visibility .3s;
+  }
+  .to-top.show{opacity:1; visibility:visible; transform:translateY(0)}
+  .to-top:hover{border-color:var(--accent)}
+  .to-top:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .to-top svg{width:20px; height:20px; display:block}
+  @media (prefers-reduced-motion: reduce){
+    .to-top{transition:none}
+  }
+
   /* ---------- Colophon ---------- */
   footer{margin-top:0; padding:32px 20px; text-align:center}
   footer .f-title{font-family:"Jost",sans-serif; font-weight:500; font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; line-height:1.6; color:var(--hero-green-soft)}
@@ -353,6 +372,38 @@
 <footer>
   <div class="f-title">THE DUSKMERE CONFECTIONERY QUARTERLY</div>
 </footer>
+
+<button type="button" class="to-top" id="to-top" aria-label="トップに戻る" title="トップに戻る">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<script>
+(function () {
+  var btn = document.getElementById('to-top');
+  if (btn) {
+    var THRESHOLD = 420;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      if (window.scrollY > THRESHOLD) {
+        btn.classList.add('show');
+      } else {
+        btn.classList.remove('show');
+      }
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    btn.addEventListener('click', function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    update();
+  }
+})();
+</script>
 
 <script>
 (function () {
